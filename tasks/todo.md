@@ -25,7 +25,7 @@ Later: any chord, any note, any tuning.
   - Verify: play open low E, the E bar is highest. Play A string, A is highest.
 - [x] 2. Chord naming (synthetic test passes, needs a real-guitar check) from chroma: generate templates for all roots and qualities, pick best match by cosine similarity.
   - Verify: one assert-based test with fake chroma (C+E+G -> "C"). Then play the 8 MVP chords, it names each one.
-- [ ] 3. Single notes: if one pitch class dominates, report the note; use `librosa.pyin` for the octave.
+- [x] 3. Single notes: `librosa.pyin` decides note vs chord (one steady pitch = note) and gives the octave. Chroma can't, because a note's overtones form a major chord. Checked speaker-to-mic; needs a real-guitar check.
   - Verify: play each open string, it prints E2 A2 D3 G3 B3 E4.
 - [ ] 4. Hand landmarks: MediaPipe draws 21 points on the fretting hand, live.
   - Verify: points track my fingers in the webcam window.
